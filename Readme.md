@@ -91,6 +91,9 @@
 **Проверка:** `npm install`, затем `npm test` - все 16 тестов проходят.
 
 
+ ---
+
+
 # Лабораторная работа № 4
 
 Сайт репетитора по математике (на основе лабораторной №2), доработанный с помощью HTML, CSS и JavaScript.
@@ -107,3 +110,24 @@
 | Класс с конструктором и методом вывода | `js/Enrollment.js` — `class Enrollment`, метод `printToConsole()` |
 | Создание объекта при отправке | `js/signup.js` — на `submit` создаётся `new Enrollment(...)` и вызывается `printToConsole()` (результат — в консоли браузера, F12) |
 | Бонус: БЭМ | классы вида `block__element--modifier` (`nav__link--active`, `form__input--invalid`, `btn--light` и т. д.) |
+
+---
+
+
+# Лабораторная работа № 5
+
+Сайт репетитора по математике (на основе лабораторной №4), доработанный с помощью событий и асинхронных запросов на JavaScript
+
+| Требование | Где реализовано |
+|---|---|
+| Динамическая проверка формы при вводе, текстовые подсказки | `js/signup.js` — события `input`, `change`, `focus`, `blur`; под каждым полем подсказка, текст ошибки или «Всё в порядке»; счётчик символов в комментарии |
+| Отправка формы после валидации POST-запросом | `js/signup.js` + `js/api.js` (`sendEnrollment`) — на `submit` вызывается `preventDefault()`, затем `fetch` с `method: "POST"` и JSON-телом на `/api/enroll` |
+| Асинхронный запрос данных с обработкой ошибок | `js/services.js` + `js/api.js` (`fetchSlots`) — таблица «Свободные окна» на `services.html`; цепочка `.then().catch().finally()`, проверка `response.ok`, таймаут через `AbortController`, сообщение об ошибке для пользователя |
+| Периодическое получение данных | `js/services.js` — `setInterval` раз в 5 минут (`REFRESH_INTERVAL_MS`), кнопка «Обновить» для ручного запроса |
+| Класс с конструктором и методом вывода | `js/Enrollment.js` — `class Enrollment`, метод `printToConsole()` |
+| Серверная часть | `lab5/db.json` + mock-json-server |
+
+## Запуск
+
+1. В папке `lab5` запустить сервер: `npx mock-json-server db.json --port=8000`
+2. Открыть `index.html` через Live Server в VS Code

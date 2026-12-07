@@ -1,0 +1,8 @@
+{
+  "name": "lab5-math-and-paws",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №5: события, формы и асинхронность в JS",
+  "scripts": {
+    "server": "npx mock-json-server db.json --port=8000"
+  }
+}
